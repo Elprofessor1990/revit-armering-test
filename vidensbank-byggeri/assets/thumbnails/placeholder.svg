@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Video thumbnail placeholder">
+  <rect width="1280" height="720" fill="#e9eef2"/>
+  <rect x="72" y="72" width="1136" height="576" rx="28" fill="#ffffff" stroke="#cfd9df" stroke-width="6"/>
+  <circle cx="640" cy="360" r="86" fill="#2364aa"/>
+  <path d="M612 308v104l92-52z" fill="#ffffff"/>
+  <text x="640" y="548" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="700" fill="#17212b">Inds&aelig;t thumbnail</text>
+</svg>
