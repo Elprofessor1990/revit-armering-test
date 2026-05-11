@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fundamentarmering - Overblik</title>
+  <style>
+    :root {
+      --bg: #f4f6f5;
+      --ink: #17211d;
+      --muted: #5f6d67;
+      --line: #d8dedb;
+      --panel: #ffffff;
+      --green: #1f7a5c;
+      --teal: #2d8c9e;
+      --steel: #596f7f;
+      --amber: #c58a28;
+      --red: #b8574f;
+      --shadow: 0 16px 40px rgba(23, 33, 29, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.45;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 42px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: end;
+      padding: 18px 0 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 760;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .model-pill {
+      min-width: 260px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: 14px 16px;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .model-pill span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .model-pill strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 15px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .kpi,
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi {
+      padding: 16px;
+      min-height: 108px;
+    }
+
+    .kpi .label {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .kpi .value {
+      margin-top: 9px;
+      font-size: 34px;
+      font-weight: 780;
+    }
+
+    .kpi .note {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.8fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      padding: 18px;
+    }
+
+    .panel h2 {
+      font-size: 19px;
+      margin-bottom: 14px;
+    }
+
+    .bar-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) 70px minmax(180px, 1.2fr) 56px;
+      gap: 12px;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .bar-label {
+      min-width: 0;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+
+    .bar-count {
+      color: var(--muted);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .track {
+      height: 18px;
+      background: #e8eeeb;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid #dce4e0;
+    }
+
+    .fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--teal));
+      border-radius: 3px;
+    }
+
+    .percent {
+      color: var(--muted);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .donut-wrap {
+      display: grid;
+      grid-template-columns: 148px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .donut {
+      width: 148px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, #fff 0 45%, transparent 46%),
+        conic-gradient(var(--green) 0 82%, var(--steel) 82% 100%);
+      border: 1px solid var(--line);
+    }
+
+    .legend {
+      display: grid;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .legend-item {
+      display: grid;
+      grid-template-columns: 12px 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: var(--green);
+    }
+
+    .swatch.steel {
+      background: var(--steel);
+    }
+
+    .insight {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      background: #f7faf8;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .insight strong {
+      color: var(--green);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th,
+    td {
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eef3f0;
+      color: #34433d;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    td.num,
+    th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .table-panel {
+      margin-top: 18px;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .table-head {
+      padding: 18px 18px 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 6px;
+      background: #e9f3ef;
+      color: #1f6b51;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 900px) {
+      header,
+      .grid,
+      .kpis,
+      .donut-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .model-pill {
+        min-width: 0;
+      }
+
+      .bar-row {
+        grid-template-columns: 1fr 56px;
+        gap: 6px 10px;
+      }
+
+      .track {
+        grid-column: 1 / -1;
+      }
+
+      .percent {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Fundamentarmering</h1>
+        <p class="subtitle">Overblik baseret på de markerede elementer i Revit-modellen.</p>
+      </div>
+      <div class="model-pill">
+        <span>Model</span>
+        <strong>K01_Zleep Hotel Glostrup_ver_3_07_04_2026 3</strong>
+      </div>
+    </header>
+
+    <section class="kpis" aria-label="Nøgletal">
+      <article class="kpi">
+        <div class="label">Armeringssæt</div>
+        <div class="value">86</div>
+        <div class="note">markerede Structural Rebar</div>
+      </article>
+      <article class="kpi">
+        <div class="label">Stænger i alt</div>
+        <div class="value">841</div>
+        <div class="note">beregnet fra Quantity</div>
+      </article>
+      <article class="kpi">
+        <div class="label">Grupper</div>
+        <div class="value">20</div>
+        <div class="note">diameter, form, længde og quantity</div>
+      </article>
+      <article class="kpi">
+        <div class="label">Diameter</div>
+        <div class="value">13 mm</div>
+        <div class="note">eneste diameter i markeringen</div>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>Største armeringsgrupper</h2>
+        <div class="bar-list">
+          <div class="bar-row">
+            <div class="bar-label">13 mm | T6 | 2422 mm | qty 136</div>
+            <div class="bar-count">272 stk.</div>
+            <div class="track"><div class="fill" style="width: 100%"></div></div>
+            <div class="percent">32.3%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">13 mm | T6 | 2422 mm | qty 121</div>
+            <div class="bar-count">121 stk.</div>
+            <div class="track"><div class="fill" style="width: 44.5%"></div></div>
+            <div class="percent">14.4%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">13 mm | T6 | 2422 mm | qty 13</div>
+            <div class="bar-count">78 stk.</div>
+            <div class="track"><div class="fill" style="width: 28.7%"></div></div>
+            <div class="percent">9.3%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">13 mm | T6 | 2422 mm | qty 15</div>
+            <div class="bar-count">75 stk.</div>
+            <div class="track"><div class="fill" style="width: 27.6%"></div></div>
+            <div class="percent">8.9%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">13 mm | 00 | 500 mm | qty 3</div>
+            <div class="bar-count">72 stk.</div>
+            <div class="track"><div class="fill" style="width: 26.5%"></div></div>
+            <div class="percent">8.6%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">13 mm | T6 | 2422 mm | qty 28</div>
+            <div class="bar-count">56 stk.</div>
+            <div class="track"><div class="fill" style="width: 20.6%"></div></div>
+            <div class="percent">6.7%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">13 mm | 00 | 6670 mm | qty 3</div>
+            <div class="bar-count">42 stk.</div>
+            <div class="track"><div class="fill" style="width: 15.4%"></div></div>
+            <div class="percent">5.0%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Øvrige 13 grupper</div>
+            <div class="bar-count">125 stk.</div>
+            <div class="track"><div class="fill" style="width: 46%"></div></div>
+            <div class="percent">14.9%</div>
+          </div>
+        </div>
+      </article>
+
+      <aside class="mini-grid">
+        <article class="panel">
+          <h2>Fordeling på form</h2>
+          <div class="donut-wrap">
+            <div class="donut" aria-hidden="true"></div>
+            <div class="legend">
+              <div class="legend-item">
+                <span class="swatch"></span>
+                <span>Form T6</span>
+                <strong>689 stk.</strong>
+              </div>
+              <div class="legend-item">
+                <span class="swatch steel"></span>
+                <span>Form 00</span>
+                <strong>152 stk.</strong>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel insight">
+          <h2>Hurtig Læsning</h2>
+          <p><strong>T6, 2422 mm</strong> fylder mest i markeringen og står for 82% af alle stænger.</p>
+          <p><strong>Form 00</strong> findes i flere længder og står for 152 stænger fordelt på 9 grupper.</p>
+          <p>Alle markerede armeringer er <strong>13 mm</strong>, så forskellen ligger i form, længde og quantity.</p>
+        </article>
+      </aside>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="table-head">
+        <h2>Alle Armeringsgrupper</h2>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Diameter</th>
+            <th>Form</th>
+            <th>Længde</th>
+            <th class="num">Quantity</th>
+            <th class="num">Sæt</th>
+            <th class="num">Stænger</th>
+            <th class="num">Andel</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="tag">13 mm</span></td><td>T6</td><td>2422 mm</td><td class="num">136</td><td class="num">2</td><td class="num">272</td><td class="num">32.3%</td></tr>
+          <tr><td><span class="tag">13 mm</span></td><td>T6</td><td>2422 mm</td><td class="num">121</td><td class="num">1</td><td class="num">121</td><td class="num">14.4%</td></tr>
+          <tr><td><span class="tag">13 mm</span></td><td>T6</td><td>2422 mm</td><td class="num">13</td><td class="num">6</td><td class="num">78</td><td class="num">9.3%</td></tr>
+          <tr><td><span class="tag">13 mm</span></td><td>T6</td><td>2422 mm</td><td class="num">15</td><td class="num">5</td><td class="num">75</td><td class="num">8.9%</td></tr>
+          <tr><td><span class="tag">13 mm</span></td><td>00</td><td>500 mm</td><td class="num">3</td><td class="num">24</td><td class="num">72</td><td class="num">8.6%</td></tr>
+          <tr><td><span class="tag">13 mm</span></td><td>T6</td><td>2422 mm</td><td class="num">28</td><td class="num">2</td><td class="num">56</td><td class="num">6.7%</td></tr>
+          <tr><td><span class="tag">13 mm</span></td><td>00</td><td>6670 mm</td><td class="num">3</td><td class="num">14</td><td class="num">42</td><td class="num">5.0%</td></tr>
+          <tr><td><span class="tag">13 mm</span></td><td>00</td><td>3352 mm</td><td class="num">3</td><td class="num">6</td><td class="num">18</td><td class="num">2.1%</td></tr>
+          <tr><td><span class="tag">13 mm</span></td><td>T6</td><td>2422 mm</td><td class="num">7</td><td class="num">2</td><td class="num">14</td><td class="num">1.7%</td></tr>
+          <tr><td><span class="tag">13 mm</span></td><td>T6</td><td>2422 mm</td><td class="num">14</td><td class="num">1</td><td class="num">14</td><td class="num">1.7%</td></tr>
+          <tr><td><span class="tag">13 mm</span></td><td>00</td><td>14430 mm</td><td class="num">3</td><td class="num">4</td><td class="num">12</td><td class="num">1.4%</td></tr>
+          <tr><td><span class="tag">13 mm</span></td><td>00</td><td>2450 mm</td><td class="num">3</td><td class="num">4</td><td class="num">12</td><td class="num">1.4%</td></tr>
+          <tr><td><span class="tag">13 mm</span></td><td>00</td><td>68002 mm</td><td class="num">3</td><td class="num">4</td><td class="num">12</td><td class="num">1.4%</td></tr>
+          <tr><td><span class="tag">13 mm</span></td><td>T6</td><td>2422 mm</td><td class="num">9</td><td class="num">1</td><td class="num">9</td><td class="num">1.1%</td></tr>
+          <tr><td><span class="tag">13 mm</span></td><td>T6</td><td>2422 mm</td><td class="num">8</td><td class="num">1</td><td class="num">8</td><td class="num">1.0%</td></tr>
+          <tr><td><span class="tag">13 mm</span></td><td>00</td><td>15890 mm</td><td class="num">3</td><td class="num">2</td><td class="num">6</td><td class="num">0.7%</td></tr>
+          <tr><td><span class="tag">13 mm</span></td><td>00</td><td>3832 mm</td><td class="num">3</td><td class="num">2</td><td class="num">6</td><td class="num">0.7%</td></tr>
+          <tr><td><span class="tag">13 mm</span></td><td>00</td><td>4535 mm</td><td class="num">3</td><td class="num">2</td><td class="num">6</td><td class="num">0.7%</td></tr>
+          <tr><td><span class="tag">13 mm</span></td><td>T6</td><td>2422 mm</td><td class="num">6</td><td class="num">1</td><td class="num">6</td><td class="num">0.7%</td></tr>
+          <tr><td><span class="tag">13 mm</span></td><td>T6</td><td>2422 mm</td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">0.2%</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
